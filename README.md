@@ -5,6 +5,7 @@ Aplicacao full-stack inspirada no universo de moda, comunicacao e vida parisiens
 ## O que a aplicacao faz
 
 - apresenta um quadro de campanhas ficticias;
+- abre a campanha *Dix-huit heures*, da Maison Lavande, ao clicar no cartao do perfume;
 - recebe produto, direcao criativa e publico em um formulario;
 - envia as escolhas a `POST /api/briefs`;
 - valida os dados e gera conceito, chamada, paleta e hashtags no backend;
