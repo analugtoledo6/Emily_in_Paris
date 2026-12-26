@@ -3,7 +3,7 @@ import BriefGenerator from './components/BriefGenerator.jsx'
 import HelpCenter from './components/HelpCenter.jsx'
 
 const campaigns = [
-  { client: 'Maison Lavande', title: 'Perfume de fim de tarde', status: 'Em criacao', channel: 'Reels + stories', color: 'lavender' },
+  { client: 'Maison Lavande', title: 'Perfume de fim de tarde', status: 'Em criacao', channel: 'Reels + stories', color: 'lavender', href: '#perfume' },
   { client: 'Cafe Marais', title: 'Seu croissant, sua historia', status: 'Aprovada', channel: 'UGC + mapa', color: 'gold' },
   { client: 'Galerie Neuf', title: 'Arte para quem passa', status: 'Pesquisa', channel: 'Poster + social', color: 'blue' },
 ]
@@ -87,7 +87,7 @@ function App() {
           </header>
           <div className="campaign-grid">
             {campaigns.map((campaign, index) => (
-              <article className={`campaign-card ${campaign.color}`} key={campaign.title}>
+              <article className={`campaign-card ${campaign.color}${campaign.href ? ' has-campaign' : ''}`} key={campaign.title}>
                 <span className="campaign-number">0{index + 1}</span>
                 <p>{campaign.client}</p>
                 <h3>{campaign.title}</h3>
@@ -95,6 +95,7 @@ function App() {
                   <div><dt>Status</dt><dd>{campaign.status}</dd></div>
                   <div><dt>Canal</dt><dd>{campaign.channel}</dd></div>
                 </dl>
+                {campaign.href && <a className="open-campaign" href={campaign.href}>Abrir a campanha</a>}
               </article>
             ))}
           </div>
